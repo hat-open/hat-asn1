@@ -1,18 +1,17 @@
 [project]
 name = "hat-asn1"
-version = "0.7.1"
+version = "0.7.2"
 description = "Hat ASN.1 parser and encoder"
 readme = "README.rst"
 requires-python = ">=3.10"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 dependencies = [
-    "hat-json ~=0.6.8",
-    "hat-peg ~=0.5.11",
-    "hat-util ~=0.6.22",
+    "hat-json ~=0.6.9",
+    "hat-peg ~=0.5.12",
+    "hat-util ~=0.6.25",
 ]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: Apache Software License"
+    "Programming Language :: Python :: 3"
 ]
 
 [project.urls]
@@ -22,18 +21,18 @@ Documentation = "http://hat-asn1.hat-open.com"
 
 [dependency-groups]
 run = [
-    "hat-json ~=0.6.8",
-    "hat-peg ~=0.5.11",
-    "hat-util ~=0.6.22",
+    "hat-json ~=0.6.9",
+    "hat-peg ~=0.5.12",
+    "hat-util ~=0.6.25",
 ]
-build = ["hat-doit ~=0.16.4"]
+build = ["hat-doit ~=0.17.1"]
 dev = [
     {include-group = "run"},
     {include-group = "build"},
 ]
 
 [build-system]
-requires = ["hat-doit ~=0.16.4"]
+requires = ["hat-doit ~=0.17.1"]
 build-backend = "hat.doit.pep517"
 
 [tool.pytest.ini_options]
