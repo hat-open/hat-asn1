@@ -383,11 +383,6 @@ Parameter               <- (( Reference
                             / Type
                             / DefinedObjectClass) ':' OS)?
                            Reference
-Reference               <- typereference
-                         / valuereference
-                         / objectclassreference
-                         / objectreference
-                         / objectsetreference
 
 
 ## Types ######################################################################
@@ -986,8 +981,8 @@ xmlhstring               <- ([A-Fa-f0-9] / WS)* OS
 cstring                  <- '"' ('""' / !'"' .)* '"' OS
 xmlcstring               <- (![<>] .)* OS                                # TODO
 simplestring             <- '"' (!'"' .)* '"' OS                         # SKIP
-tstring                  <- '"' [0-9+:.,/CDHMRPSTWYZ-]+ '"' OS
-xmltstring               <- [0-9+:.,/CDHMRPSTWYZ-]+ OS
+tstring                  <- '"' ([0-9+:.,/CDHMRPSTWYZ] / '-')+ '"' OS
+xmltstring               <- ([0-9+:.,/CDHMRPSTWYZ] / '-')+ OS
 psname                   <- [A-Z] ('-' [A-Za-z0-9] / [A-Za-z0-9])* OS
 encodingreference        <- [A-Z] ('-' [A-Z0-9] / [A-Z0-9])* OS
 integerUnicodeLabel      <- ('0' / [1-9] [0-9]*) OS
@@ -1007,4 +1002,4 @@ EOL      <- '\r\n' / '\n' / '\r'
 EOF      <- !.
 
 
-""", 'Root')
+""")
